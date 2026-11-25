@@ -1,0 +1,341 @@
+{
+ "login": {
+  "controles": 2,
+  "sinEtiqueta": [],
+  "interactivos": 11,
+  "menores24": 1,
+  "menores44": 8,
+  "textos": 22,
+  "fallosContraste": [
+   {
+    "t": "SA",
+    "r": 1.12,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(238, 242, 246)"
+   },
+   {
+    "t": "SismoAlert EA",
+    "r": 1.12,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(238, 242, 246)"
+   },
+   {
+    "t": "Sistema web y PWA de coordinación logíst",
+    "r": 1.9,
+    "color": "rgb(159, 180, 200)",
+    "fondo": "rgb(238, 242, 246)"
+   },
+   {
+    "t": "Coordinación y trazabilidad de la respue",
+    "r": 1.12,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(238, 242, 246)"
+   },
+   {
+    "t": "Registro de emergencias, inventario de a",
+    "r": 1.31,
+    "color": "rgb(201, 214, 227)",
+    "fondo": "rgb(238, 242, 246)"
+   },
+   {
+    "t": "Distrito de El Agustino · Lima · Prototi",
+    "r": 1.9,
+    "color": "rgb(159, 180, 200)",
+    "fondo": "rgb(238, 242, 246)"
+   },
+   {
+    "t": "Ingresar",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 7,
+  "contrasteMin": 1.12,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "tablero": {
+  "controles": 0,
+  "sinEtiqueta": [],
+  "interactivos": 23,
+  "menores24": 0,
+  "menores44": 19,
+  "textos": 65,
+  "fallosContraste": [
+   {
+    "t": "+ Nuevo reporte",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 1,
+  "contrasteMin": 3.15,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "reportes": {
+  "controles": 20,
+  "sinEtiqueta": [],
+  "interactivos": 40,
+  "menores24": 0,
+  "menores44": 14,
+  "textos": 130,
+  "fallosContraste": [
+   {
+    "t": "Guardar reporte",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 1,
+  "contrasteMin": 3.48,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "asignacion": {
+  "controles": 12,
+  "sinEtiqueta": [],
+  "interactivos": 25,
+  "menores24": 0,
+  "menores44": 11,
+  "textos": 75,
+  "fallosContraste": [
+   {
+    "t": "Confirmar asignación",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 1,
+  "contrasteMin": 3.48,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "coordinacion": {
+  "controles": 1,
+  "sinEtiqueta": [],
+  "interactivos": 21,
+  "menores24": 0,
+  "menores44": 17,
+  "textos": 77,
+  "fallosContraste": [
+   {
+    "t": "+ Nueva tarea",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 1,
+  "contrasteMin": 3.48,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "mapa": {
+  "controles": 4,
+  "sinEtiqueta": [],
+  "interactivos": 20,
+  "menores24": 0,
+  "menores44": 19,
+  "textos": 55,
+  "fallosContraste": [],
+  "nFallosContraste": 0,
+  "contrasteMin": 5.14,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "historial": {
+  "controles": 1,
+  "sinEtiqueta": [],
+  "interactivos": 14,
+  "menores24": 0,
+  "menores44": 11,
+  "textos": 185,
+  "fallosContraste": [],
+  "nFallosContraste": 0,
+  "contrasteMin": 5.14,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "inventario": {
+  "controles": 4,
+  "sinEtiqueta": [],
+  "interactivos": 15,
+  "menores24": 0,
+  "menores44": 7,
+  "textos": 144,
+  "fallosContraste": [
+   {
+    "t": "Movimiento",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   },
+   {
+    "t": "Registrar movimiento",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 2,
+  "contrasteMin": 3.48,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "instituciones": {
+  "controles": 5,
+  "sinEtiqueta": [],
+  "interactivos": 25,
+  "menores24": 0,
+  "menores44": 19,
+  "textos": 84,
+  "fallosContraste": [
+   {
+    "t": "Registrar institución",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 1,
+  "contrasteMin": 3.48,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "usuarios": {
+  "controles": 0,
+  "sinEtiqueta": [],
+  "interactivos": 24,
+  "menores24": 0,
+  "menores44": 22,
+  "textos": 109,
+  "fallosContraste": [],
+  "nFallosContraste": 0,
+  "contrasteMin": 4.62,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "calidad": {
+  "controles": 2,
+  "sinEtiqueta": [],
+  "interactivos": 15,
+  "menores24": 0,
+  "menores44": 13,
+  "textos": 41,
+  "fallosContraste": [
+   {
+    "t": "Ejecutar medición",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 1,
+  "contrasteMin": 3.48,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "campo_tareas": {
+  "controles": 2,
+  "sinEtiqueta": [],
+  "interactivos": 9,
+  "menores24": 0,
+  "menores44": 5,
+  "textos": 28,
+  "fallosContraste": [
+   {
+    "t": "Tareas (1)",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   },
+   {
+    "t": "Actualizar estado",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 2,
+  "contrasteMin": 3.48,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "campo_reportar": {
+  "controles": 14,
+  "sinEtiqueta": [],
+  "interactivos": 13,
+  "menores24": 0,
+  "menores44": 5,
+  "textos": 38,
+  "fallosContraste": [
+   {
+    "t": "Guardar reporte",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 1,
+  "contrasteMin": 3.48,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "campo_pendientes": {
+  "controles": 2,
+  "sinEtiqueta": [],
+  "interactivos": 10,
+  "menores24": 0,
+  "menores44": 5,
+  "textos": 29,
+  "fallosContraste": [
+   {
+    "t": "Reintentar pendientes ahora",
+    "r": 3.48,
+    "color": "rgb(255, 255, 255)",
+    "fondo": "rgb(232, 93, 42)"
+   }
+  ],
+  "nFallosContraste": 1,
+  "contrasteMin": 3.48,
+  "imgsSinAlt": 0,
+  "svgsSinNombre": 0,
+  "h1": 1,
+  "lang": "es"
+ },
+ "teclado": {
+  "ingresar_alcanzado": true,
+  "tabs": 3
+ }
+}

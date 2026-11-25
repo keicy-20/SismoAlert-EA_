@@ -1,0 +1,36 @@
+✓ HU13 · Seguridad y control de acceso › cada rol solo ve sus módulos 
+✓ HU13 · Seguridad y control de acceso › supervisor y consulta no pueden modificar datos 
+✓ HU13 · Seguridad y control de acceso › bloquea 15 minutos tras 5 intentos fallidos 
+✓ HU13 · Seguridad y control de acceso › un intento correcto reinicia el contador; bloqueado ignora intentos 
+✓ HU13 · Seguridad y control de acceso › oculta datos personales a roles sin necesidad de conocerlos (Ley 29733) 
+✓ HU01 · Registro de reportes › acepta un reporte válido 
+✓ HU01 · Registro de reportes › rechaza campos obligatorios vacíos 
+✓ HU01 · Registro de reportes › rechaza ubicaciones fuera de El Agustino y afectados negativos 
+✓ HU02 · Clasificación y duplicados › distancia Haversine ≈ 111 m por 0,001° de latitud 
+✓ HU02 · Clasificación y duplicados › detecta duplicado: misma necesidad, ≤ 100 m y ≤ 2 h 
+✓ HU02 · Clasificación y duplicados › no marca duplicado a más de 100 m 
+✓ HU02 · Clasificación y duplicados › sugiere prioridad según necesidad y afectados 
+✓ HU02 · Clasificación y duplicados › ordena la bandeja: pendientes de prioridad alta primero 
+✓ HU03 · Consulta, filtros y exportación › combina filtros 
+✓ HU03 · Consulta, filtros y exportación › pagina de 20 en 20 
+✓ HU03 · Consulta, filtros y exportación › genera CSV con escape 
+✓ HU04 · HU05 · Inventario › valida recursos y evita duplicados por almacén 
+✓ HU04 · HU05 · Inventario › aplica ingresos, salidas y ajustes sin permitir stock negativo 
+✓ HU04 · HU05 · Inventario › clasifica el nivel y detecta el cruce del mínimo 
+✓ HU06 · Asignación de recursos › bloquea 20 carpas cuando solo hay 12 
+✓ HU06 · Asignación de recursos › acepta cantidades disponibles y suma líneas repetidas 
+✓ HU09 · Estados de atención › permite solo transiciones válidas 
+✓ HU09 · Estados de atención › exige evidencia para marcar atendida 
+✓ HU11 · HU12 · Sincronización sin conexión › genera UUID v4 válidos y únicos 
+✓ HU11 · HU12 · Sincronización sin conexión › espera creciente entre reintentos con tope 
+✓ HU11 · HU12 · Sincronización sin conexión › selecciona solo pendientes listos para enviar 
+✓ HU11 · HU12 · Sincronización sin conexión › el servidor es idempotente: un UUID repetido no crea duplicados 
+✓ HU11 · HU12 · Sincronización sin conexión › rechaza UUID inválido o datos inválidos 
+✓ HU11 · HU12 · Sincronización sin conexión › aplica resultados: éxito, sin respuesta (reintento) y rechazo 
+✓ HU11 · HU12 · Sincronización sin conexión › conflicto: gana la modificación más reciente 
+✓ Indicadores IG02–IG04 y OE3 › calcula porcentajes 
+✓ Indicadores IG02–IG04 y OE3 › trazabilidad: gestionadas con responsable e historial 
+✓ Indicadores IG02–IG04 y OE3 › sincronización al primer intento 
+✓ Indicadores IG02–IG04 y OE3 › percentil 95 y semáforo de metas 
+
+34/34 pruebas aprobadas

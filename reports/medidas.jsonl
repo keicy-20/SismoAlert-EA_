@@ -1,0 +1,3 @@
+{"prueba":"CAL-02 Rendimiento medido en la aplicación (carga inicial y operaciones)","metrica":"MR1 carga inicial (máximo de 5)","valor":63,"unidad":"ms","fecha":"2026-11-25T18:33:52.033Z"}
+{"prueba":"CAL-02 Rendimiento medido en la aplicación (carga inicial y operaciones)","metrica":"MR2 cambiar de pantalla","valor":58,"unidad":"ms","fecha":"2026-11-25T18:33:52.250Z"}
+{"prueba":"CAL-02 Rendimiento medido en la aplicación (carga inicial y operaciones)","metrica":"MR2 P95 filtrar y ordenar 5 000 solicitudes","valor":24,"unidad":"ms","fecha":"2026-11-25T18:33:52.332Z"}
