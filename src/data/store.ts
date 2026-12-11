@@ -7,6 +7,9 @@ const KEY = "sismoalert:v1";
 type Listener = () => void;
 let estado: Estado | undefined;
 const listeners = new Set<Listener>();
+let alCambiar: (() => void) | null = null;
+/** Registra quién debe enterarse de cada cambio local (la conexión con Supabase lo usa para enviarlo a la base). */
+export function alGuardar(f: (() => void) | null) { alCambiar = f; }
 
 export function cargar(): Estado {
   try {
@@ -20,6 +23,14 @@ export function cargar(): Estado {
 
 export function guardar() {
   estado = { ...(estado as Estado) }; // nueva referencia para que React vuelva a pintar
+  try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch { /* se mantiene en memoria */ }
+  listeners.forEach((l) => l());
+  alCambiar?.();
+}
+
+/** Reemplaza colecciones con datos que vienen de la base (no se reenvían a la base). */
+export function reemplazar(parcial: Partial<Estado>) {
+  estado = { ...(estado ?? cargar()), ...parcial };
   try { localStorage.setItem(KEY, JSON.stringify(estado)); } catch { /* se mantiene en memoria */ }
   listeners.forEach((l) => l());
 }

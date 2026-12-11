@@ -25,3 +25,32 @@ jobs:
           name: reportes
           path: |
             reports/
+
+  # Pruebas de la base de datos de Supabase (migración, RLS, triggers y lo que la app envía),
+  # en un PostgreSQL desechable: no toca el proyecto real de Supabase.
+  base-de-datos:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGURL: postgresql://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run test:db
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pruebas-base-de-datos
+          path: |
+            reports/pruebas_bd.txt
+            reports/replicacion_bd.txt

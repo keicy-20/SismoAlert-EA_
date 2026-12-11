@@ -11,8 +11,14 @@ import { puedeEditar } from "../domain/seguridad";
 
 export type Resultado<T = string> = { ok: true; valor: T; avisos?: string[] } | { ok: false; errores: string[] };
 
+/** Código único para registros que solo se agregan (historial, bitácora de sincronización):
+ *  no depende de cuántas filas ve el usuario, así dos personas nunca generan el mismo código. */
+export function codigoUnico(prefijo: string): string {
+  return `${prefijo}-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+}
+
 export function historial(e: Estado, usuario: string, accion: string, entidad: string, registro: string, detalle: string, dispositivo = "web") {
-  e.historial.unshift({ id: `H-${String(e.historial.length + 1).padStart(5, "0")}`, ts: Date.now(), usuario, accion, entidad, registro, detalle, dispositivo });
+  e.historial.unshift({ id: codigoUnico("H"), ts: Date.now(), usuario, accion, entidad, registro, detalle, dispositivo });
 }
 
 function permiso(rol: Rol, modulo: string): string[] {

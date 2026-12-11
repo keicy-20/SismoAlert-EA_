@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Pagina, Kpi, Mensajes, useEstado, nf, fh, descargar } from "../ui/comunes";
 import { actualizar, reiniciarDemo } from "../data/store";
+import { supabaseActivo, reiniciarDemoBD } from "../data/supabase";
 import { cambiarUsuario } from "../data/api";
 import { NOMBRE_ROL, PERMISOS, hashClave, type Rol } from "../domain/seguridad";
 import { filtrar, ordenarBandeja, aCSV } from "../domain/reportes";
@@ -38,7 +39,7 @@ export function Usuarios({ sesion }: { sesion: Sesion }) {
             <td>{bloq ? <span className="chip critico">Bloqueado</span> : u.activo ? <span className="chip ok">Activo</span> : <span className="chip sin">Inactivo</span>}</td><td>{it?.fallidos ?? 0}</td>
             <td>{u.correo !== sesion.correo && <button className="btn sec chico" onClick={() => { cambiarUsuario(u.id, { activo: !u.activo }, sesion.correo, sesion.rol); setMsg(`${u.correo}: ${u.activo ? "desactivado" : "activado"}.`); }}>{u.activo ? "Desactivar" : "Activar"}</button>}{bloq && <button className="btn sec chico" onClick={() => { actualizar((x) => { delete x.intentos[u.correo]; }); setMsg(`${u.correo}: desbloqueado.`); }}>Desbloquear</button>}</td></tr>; })}</tbody></table></div></div>
         <div className="tarjeta"><h2>Matriz de permisos</h2><table aria-label="Permisos por rol"><thead><tr><th>Rol</th><th>Módulos</th></tr></thead><tbody>{roles.map((r) => <tr key={r}><td><b>{NOMBRE_ROL[r]}</b></td><td style={{ fontSize: ".8rem" }}>{PERMISOS[r].join(", ")}</td></tr>)}</tbody></table>
-          <button className="btn peligro" style={{ marginTop: 12 }} onClick={async () => { if (confirm("¿Restablecer los datos de demostración? Se perderán los cambios.")) { reiniciarDemo(await hashClave(CLAVE_DEMO)); setMsg("Datos de demostración restablecidos."); } }}>Restablecer datos de demostración</button></div>
+          <button className="btn peligro" style={{ marginTop: 12 }} onClick={async () => { if (confirm("¿Restablecer los datos de demostración? Se perderán los cambios.")) { if (supabaseActivo) { const err = await reiniciarDemoBD(); setMsg(err ? `No se pudo restablecer: ${err}` : "Datos de demostración restablecidos en la base de datos."); } else { reiniciarDemo(await hashClave(CLAVE_DEMO)); setMsg("Datos de demostración restablecidos."); } } }}>Restablecer datos de demostración</button></div>
       </div>
     </Pagina>
   );

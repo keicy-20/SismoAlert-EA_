@@ -10,9 +10,12 @@
     "typecheck": "tsc --noEmit -p .",
     "preview": "vite preview --port 4173",
     "test": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:db": "bash scripts/probar_bd.sh",
+    "seed": "tsx scripts/generar_seed.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
     "react": "19.2.0",
     "react-dom": "19.2.0"
   },
@@ -23,6 +26,7 @@
     "@types/react-dom": "19.2.2",
     "@vitejs/plugin-react": "5.0.4",
     "@vitest/coverage-v8": "3.2.4",
+    "tsx": "4.21.0",
     "typescript": "5.9.3",
     "vite": "7.1.12",
     "vitest": "3.2.4"

@@ -5,7 +5,24 @@
 Prototipo funcional del proyecto de Taller de Proyectos 2 (Universidad Continental).
 Equipo: Keicy Carla Carhuas Huayhua · Julio César Guillermo Colca.
 
-> Todos los datos son ficticios. El prototipo funciona solo en el navegador: simula el servidor central con `localStorage` y la cola del celular con IndexedDB. En producción se reemplazan por la API REST en PHP 8.4 y MySQL 8.4 descritas en el informe (PA2, Ítem 5).
+> Todos los datos son ficticios. **Evaluación Final:** la app se conecta a una base de datos real en **Supabase** (PostgreSQL + Auth + Realtime) cuando el despliegue define `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`. Sin esas variables funciona en modo local (simula el servidor con `localStorage`), como el prototipo del PA3. La cola del celular sin señal sigue en IndexedDB en ambos modos.
+
+## Base de datos en Supabase
+
+| Archivo | Para qué sirve |
+|---|---|
+| `supabase/migrations/20261210000000_sismoalert.sql` | Tablas (3FN), CHECK, triggers, funciones de dominio y seguridad por rol (Row Level Security). Se ejecuta una vez en el SQL Editor. |
+| `supabase/seed.sql` | Crea las 10 cuentas de demostración en Supabase Auth (contraseña `Sismo2026!`), sus perfiles y rol, y la función `reiniciar_demo()`. Se genera con `npm run seed`. |
+| `supabase/tests/pruebas_bd.sql` | 27 pruebas de caja blanca y de seguridad (RNF) que se ejecutan y se deshacen. |
+| `src/data/supabase.ts` | Conexión de la app: inicio de sesión, descarga, envío de cambios y tiempo real. |
+
+1. Cree un proyecto en [supabase.com](https://supabase.com) (plan gratuito).
+2. **SQL Editor → New query**: pegue y ejecute la migración; luego `supabase/seed.sql`.
+3. **Project Settings → API**: copie *Project URL* y la clave pública *anon*.
+4. Cloudflare Pages → su proyecto → **Settings → Variables and Secrets**: cree `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` y vuelva a desplegar.
+5. Al iniciar sesión, la barra superior muestra **En línea · Supabase · sincronizado hh:mm:ss**.
+
+`npm run test:db` ejecuta las pruebas de la base en un PostgreSQL local (variable `PGURL`); GitHub Actions lo hace en cada push (job `base-de-datos`).
 
 ## Cuentas de demostración (contraseña `Sismo2026!`)
 
@@ -52,7 +69,7 @@ git init
 git add .
 git commit -m "Prototipo SismoAlert EA"
 git branch -M main
-git remote add origin https://github.com/<tu-usuario>/sismoalert-ea.git
+git remote add origin https://github.com/keicy-20/sismoalert-ea.git
 git push -u origin main
 ```
 

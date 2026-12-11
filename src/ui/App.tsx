@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { get, actualizar } from "../data/store";
 import { historial } from "../data/api";
 import { puedeVer, registrarIntento, estaBloqueado, hashClave, NOMBRE_ROL, type Rol } from "../domain/seguridad";
@@ -6,6 +6,9 @@ import { CLAVE_DEMO } from "../data/semilla";
 import { useEstado } from "./comunes";
 import { fijarSesionSync, enLinea, suscribirCola, sincronizar } from "../data/campo";
 import * as P from "../pages";
+import { supabaseActivo, entrarSupabase, reanudarSupabase, salirSupabase, programarEnvio, leerEstadoBD, suscribirBD } from "../data/supabase";
+
+function useBD() { return useSyncExternalStore(suscribirBD, leerEstadoBD); }
 
 export interface Sesion { correo: string; nombre: string; rol: Rol; institucionId?: string }
 
@@ -36,13 +39,19 @@ export default function App() {
   const e = useEstado();
   const [sesion, setSesion] = useState<Sesion | null>(() => { try { return JSON.parse(sessionStorage.getItem("sismoalert:sesion") ?? "null"); } catch { return null; } });
   const ruta = useRuta();
+  const bd = useBD();
   const [online, setOnline] = useState(enLinea());
+  // Con Supabase: al recargar la página se retoma la sesión guardada (o se vuelve a pedir el ingreso)
+  useEffect(() => {
+    if (!supabaseActivo || !sesion) return;
+    void reanudarSupabase().then((ok) => { if (!ok) { sessionStorage.removeItem("sismoalert:sesion"); setSesion(null); } });
+  }, []);
   useEffect(() => { const f = () => setOnline(enLinea()); addEventListener("online", f); addEventListener("offline", f); const d = suscribirCola(f); return () => { removeEventListener("online", f); removeEventListener("offline", f); d(); }; }, []);
   useEffect(() => { document.documentElement.classList.toggle("alto-contraste", e.ajustes.altoContraste); document.documentElement.classList.toggle("texto-grande", e.ajustes.textoGrande); }, [e.ajustes]);
   useEffect(() => {
     fijarSesionSync(sesion ? { correo: sesion.correo, rol: sesion.rol, institucionId: sesion.institucionId } : null);
     if (!sesion) return;
-    const f = () => { void sincronizar(); };
+    const f = () => { void sincronizar(); programarEnvio(); };
     addEventListener("online", f); const t = setInterval(f, 4000);
     return () => { removeEventListener("online", f); clearInterval(t); };
   }, [sesion]);
@@ -55,7 +64,7 @@ export default function App() {
   const permitido = actual && puedeVer(sesion.rol, actual.modulo);
   if (!actual) setTimeout(() => irA(visibles[0].ruta));
   const destino = actual ? (permitido ? actual.comp(sesion) : <P.Denegado />) : null;
-  const salir = () => { actualizar((x) => historial(x, sesion.correo, "cerrar sesión", "usuario", sesion.correo, "Fin de sesión")); sessionStorage.removeItem("sismoalert:sesion"); setSesion(null); irA("login"); };
+  const salir = async () => { actualizar((x) => historial(x, sesion.correo, "cerrar sesión", "usuario", sesion.correo, "Fin de sesión")); if (supabaseActivo) await salirSupabase(); sessionStorage.removeItem("sismoalert:sesion"); setSesion(null); irA("login"); };
   const grupos = [...new Set(visibles.map((v) => v.grupo))];
   const ini = sesion.nombre.split(" ").filter((w) => /^[A-ZÁÉÍÓÚ]/.test(w)).slice(0, 2).map((w) => w[0]).join("");
 
@@ -68,14 +77,14 @@ export default function App() {
           {grupos.map((g) => <div key={g}><div className="grupo">{g}</div>{visibles.filter((v) => v.grupo === g).map((v) => <a key={v.ruta} href={`#/${v.ruta}`} aria-current={ruta === v.ruta ? "page" : undefined}><span className="ico" aria-hidden="true">{v.icono}</span>{v.texto}</a>)}</div>)}
           <div className="grupo">Ayuda</div><a href="#/acerca"><span className="ico" aria-hidden="true">?</span>Acerca del prototipo</a>
         </nav>
-        <div className="pie"><span className="punto" style={{ background: online ? "#3ccf7a" : "#f2a900" }} /> {online ? "Servidor central en línea" : "Sin conexión"}<br />Prototipo académico · datos ficticios</div>
+        <div className="pie"><span className="punto" style={{ background: online ? "#3ccf7a" : "#f2a900" }} /> {online ? (bd.modo === "supabase" ? "Base de datos Supabase en línea" : "Servidor central en línea") : "Sin conexión"}<br />{bd.modo === "supabase" ? "PostgreSQL · datos ficticios" : "Prototipo académico · datos ficticios"}</div>
       </aside>
       <div className="principal">
         <header className="barra">
-          <div className="estado" aria-live="polite"><span className="punto" style={{ background: online ? "#1d7a43" : "#c0321f" }} aria-hidden="true" />{online ? "En línea" : "Sin conexión: los registros de campo se guardan en el dispositivo"}</div>
+          <div className="estado" aria-live="polite"><span className="punto" style={{ background: online ? "#1d7a43" : "#c0321f" }} aria-hidden="true" />{online ? "En línea" : "Sin conexión: los registros de campo se guardan en el dispositivo"}{online && bd.modo === "supabase" && <span className="sub" style={{ marginLeft: 8 }}>· Supabase{bd.enviando ? " · guardando…" : bd.ultimaSync ? ` · sincronizado ${new Date(bd.ultimaSync).toLocaleTimeString("es-PE", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}` : ""}</span>}</div>
           <div className="usuario"><div className="av" aria-hidden="true">{ini || "U"}</div><span><b>{sesion.nombre}</b><br />{NOMBRE_ROL[sesion.rol]}</span><button className="btn sec chico" onClick={salir}>Cerrar sesión</button></div>
         </header>
-        <main id="contenido" className="contenido">{destino}</main>
+        <main id="contenido" className="contenido">{bd.error && <div className="aviso mal" role="alert">{bd.error}</div>}{destino}</main>
       </div>
     </div>
   );
@@ -97,6 +106,16 @@ function Login({ onEntrar }: { onEntrar: (s: Sesion) => void }) {
     const e = get(); const ahora = Date.now();
     const int = e.intentos[c] ?? { fallidos: 0, bloqueadoHasta: null };
     if (estaBloqueado(int, ahora)) { setMsg(`Cuenta bloqueada temporalmente por intentos fallidos. Intente nuevamente en ${Math.ceil((int.bloqueadoHasta! - ahora) / 60000)} min.`); return; }
+    if (supabaseActivo) {
+      const r = await entrarSupabase(c, clave);
+      if (!r.ok && !r.credenciales) { setMsg(`No se pudo conectar con la base de datos: ${r.error}`); return; }
+      const nuevoS = registrarIntento(int, r.ok, ahora);
+      const detalle = r.ok ? `Rol ${r.usuario.rol} · Supabase Auth` : `Intento ${nuevoS.fallidos}`;
+      actualizar((s) => { s.intentos[c] = nuevoS; historial(s, c, r.ok ? "inicio de sesión" : "inicio de sesión fallido", "usuario", c, detalle); });
+      if (!r.ok) { setMsg(estaBloqueado(nuevoS, ahora) ? "Cuenta bloqueada 15 minutos tras 5 intentos fallidos." : `Correo o contraseña incorrectos (intento ${nuevoS.fallidos} de 5).`); return; }
+      onEntrar({ correo: r.usuario.correo, nombre: r.usuario.nombre, rol: r.usuario.rol, institucionId: r.usuario.institucionId });
+      return;
+    }
     const u = e.usuarios.find((x) => x.correo === c && x.activo);
     const ok = !!u && u.hash === (await hashClave(clave));
     const nuevo = registrarIntento(int, ok, ahora);

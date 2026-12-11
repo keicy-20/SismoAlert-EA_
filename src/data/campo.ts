@@ -1,8 +1,8 @@
 // HU11 · HU12: almacenamiento local en IndexedDB (dispositivo) y sincronización con el servidor.
 import type { RegistroLocal, ResultadoServidor } from "../domain/sync";
 import { porEnviar, aplicarResultado, procesarLote, MAX_INTENTOS_AUTO, nuevoUUID } from "../domain/sync";
-import { actualizar, fresco as get, nuevoId } from "./store";
-import { crearReporte, cambiarEstado, type Resultado } from "./api";
+import { actualizar, fresco as get } from "./store";
+import { crearReporte, cambiarEstado, codigoUnico, type Resultado } from "./api";
 import type { DatosReporte } from "../domain/reportes";
 import type { Rol } from "../domain/seguridad";
 
@@ -68,7 +68,8 @@ export async function guardarLocal(tipo: RegistroLocal["tipo"], datos: unknown):
 // ----- Lado servidor (equivale a POST /api/sync) -----
 export function recibirLote(lote: RegistroLocal[], usuario: string, rol: Rol, institucionId?: string): ResultadoServidor[] {
   if (get().ajustes.servidorCaido) throw new Error("Servidor no disponible (simulado)");
-  const recibidos = get().recibidos;
+  // Un UUID ya recibido (en este equipo o, con Supabase, en la base) nunca se vuelve a crear
+  const recibidos = { ...get().recibidos, ...Object.fromEntries(get().reportes.map((r) => [r.uuid, r.id])) };
   const intento = new Map(lote.map((r) => [r.uuid, r.intentos + 1]));
   const reg = new Map(lote.map((r) => [r.uuid, r]));
   const res = procesarLote(lote.map((r) => ({ uuid: r.uuid, datos: r })), recibidos, (r) => {
@@ -83,7 +84,7 @@ export function recibirLote(lote: RegistroLocal[], usuario: string, rol: Rol, in
   });
   actualizar((e) => {
     e.recibidos = recibidos;
-    for (const x of res) e.syncLog.unshift({ id: nuevoId("SY", e.syncLog), ts: Date.now(), uuid: x.uuid, usuario, dispositivo: reg.get(x.uuid)?.dispositivo ?? "?", resultado: x.resultado, intento: intento.get(x.uuid) ?? 1, codigo: x.codigo, motivo: x.motivo });
+    for (const x of res) e.syncLog.unshift({ id: codigoUnico("SY"), ts: Date.now(), uuid: x.uuid, usuario, dispositivo: reg.get(x.uuid)?.dispositivo ?? "?", resultado: x.resultado, intento: intento.get(x.uuid) ?? 1, codigo: x.codigo, motivo: x.motivo });
   });
   return res;
 }

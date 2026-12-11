@@ -1,0 +1,24 @@
+NOTICE:  CN-01 registrar reporte: INSERT reportes REP-0009 OK
+NOTICE:  CN-01 registrar reporte: INSERT solicitudes SOL-0011 OK
+NOTICE:  CN-01 registrar reporte: INSERT solicitudes SOL-0010 OK
+NOTICE:  CN-01 registrar reporte: INSERT historial H-MXIGQAPB-OXPSE OK
+NOTICE:  CN-01 registrar reporte: INSERT historial H-MXIGQAPB-B2WHL OK
+NOTICE:  CN-01 registrar reporte: INSERT historial H-MXIGQAPB-41JMB OK
+NOTICE:  CN-02 asignar recursos: UPDATE recursos REC-001 OK
+NOTICE:  CN-02 asignar recursos: UPDATE solicitudes SOL-0002 OK
+NOTICE:  CN-02 asignar recursos: INSERT ordenes_salida OS-0003 OK
+NOTICE:  CN-02 asignar recursos: INSERT movimientos MOV-0005 OK
+NOTICE:  CN-02 asignar recursos: INSERT historial H-MXIGQAPD-4WLN0 OK
+NOTICE:  CN-02 asignar recursos: INSERT historial H-MXIGQAPC-T593C OK
+NOTICE:  crear tarea: UPDATE solicitudes SOL-0002 OK
+NOTICE:  crear tarea: INSERT tareas T-0007 OK
+NOTICE:  crear tarea: INSERT historial H-MXIGQAPE-TT614 OK
+NOTICE:  CN-04 en proceso: UPDATE solicitudes SOL-0002 OK
+NOTICE:  CN-04 en proceso: UPDATE tareas T-0007 OK
+NOTICE:  CN-04 en proceso: INSERT historial H-MXIGQAPF-20CB5 OK
+NOTICE:  CN-04 atendida con evidencia: UPDATE solicitudes SOL-0002 OK
+NOTICE:  CN-04 atendida con evidencia: UPDATE tareas T-0007 OK
+NOTICE:  CN-04 atendida con evidencia: INSERT historial H-MXIGQAPF-GVSYR OK
+NOTICE:  ingreso de almacén: UPDATE recursos REC-005 OK
+NOTICE:  ingreso de almacén: INSERT movimientos MOV-0006 OK
+NOTICE:  ingreso de almacén: INSERT historial H-MXIGQAPF-4UTQM OK
